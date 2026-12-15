@@ -120,6 +120,17 @@ display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;
 .zline:last-child{{border-bottom:0}}
 .zl{{flex:0 0 auto;color:#8a2f22;font-weight:600}}
 .zt{{flex:1 1 auto;color:#4a4439}}
+tr.zrow td{{background:#f7f5ef;border-bottom:1px solid #e6e0d2}}
+.zr{{font-size:13.5px;line-height:1.95;color:#4a4439}}
+.zk{{display:inline-block;margin-right:.5em;padding:.1em .45em;border:1px solid #d8cfbd;border-radius:2px;
+    font-size:12px;color:#8a2f22;letter-spacing:.08em;vertical-align:.08em}}
+.zjy{{display:block;margin-top:.25em}}
+.zduan{{display:block;margin-top:.5em;color:#6b6459}}
+.zduan::before{{content:"断语 · ";color:#8a2f22}}
+details{{margin-top:.45em}}
+summary{{cursor:pointer;color:#8a2f22;font-size:12.5px}}
+.lead2{{font-size:13px;color:#6b6459;line-height:1.9;margin:0 0 .6em}}
+.zfull{{margin:.4em 0 0;font-size:12.5px;line-height:1.9;color:#6b6459;word-break:break-all}}
 </style>
 </head>"""
 
@@ -201,8 +212,19 @@ def lesson_page(d, svg):
          f'    <div class="zibox"><div class="tian"><i class="th"></i><i class="tv"></i><span class="z">{z[0]}</span></div></div>')
         for z in d["kid"]["zi"])
     why = "\n".join(f"  <p>{p}</p>" for p in d["par"]["why"])
-    struct = "\n".join(
-        f'  <tr><td class="sj">{a}</td><td class="xj">{b}</td><td class="df">{c}</td></tr>' for a, b, c in d["par"]["struct"])
+    _z = {z[0].rstrip("。"): z for z in (d.get("zhu") or [])}
+    _rows = []
+    for a, b, c in d["par"]["struct"]:
+        _rows.append(f'  <tr><td class="sj">{a}</td><td class="xj">{b}</td><td class="df">{c}</td></tr>')
+        z = _z.get(a.rstrip("。"))
+        if z:
+            _rows.append(
+                '  <tr class="zrow"><td colspan="3"><div class="zr">'
+                f'<span class="zk">徐注</span><span class="zjy">{z[1]}</span>'
+                f'<span class="zduan">{z[2]}</span>'
+                f'<details><summary>原注全文（四库本原貌，未断句，供核对）</summary><p class="zfull">{z[3]}</p></details>'
+                '</div></td></tr>')
+    struct = "\n".join(_rows)
     yun = "\n".join(f"  <p>{p}</p>" for p in d["par"]["yun"])
     dian = "\n".join(
         f'    <div class="gloss"><b>{a}</b>　{b}</div>' for a, b in d["par"]["dian"])
@@ -213,9 +235,6 @@ def lesson_page(d, svg):
         hero = (f'<figure class="hero"><img src="img/lesson{no:03d}.jpg" alt="{d["title"]}" loading="lazy">'
                 f'<figcaption>图 · 六句六景</figcaption></figure>\n')
     zhu = ""
-    if d.get("zhu"):
-        rows_z = "".join(f'<div class="zline"><span class="zl">{k}</span><span class="zt">{v}</span></div>' for k, v in d["zhu"])
-        zhu = f'  <h2>徐子光注（四库本，繁体存原貌）</h2>\n  <div class="zhubox">{rows_z}</div>\n'
     note = ""
     if d["par"].get("note"):
         note = f'  <h2>给家长的一句</h2>\n  <div class="gloss">{d["par"]["note"]}</div>'
@@ -271,6 +290,7 @@ def lesson_page(d, svg):
   <h2>为什么第{cn_num(no)}课是这一段</h2>
 {why}
   <h2>一句一句读</h2>
+  <p class="lead2">四对八句，逐对读解；每对之下附徐子光注节引（已断句、正字、标引书），注末「断语」一句点出这一对的出处；点「原注全文」可展开四库本原貌核对。</p>
   <table>
     <thead><tr><th>上句</th><th>下句</th><th>读法</th></tr></thead>
     <tbody>
