@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "润泽说 道可道之蒙求"
+message: "读本与站点，引用请注明作者与版本"
+authors:
+  - family-names: "乔"
+    given-names: "忠"
+    alias: "润泽"
+version: 0.1.0
+date-released: "2026-12-15"
+url: "https://q1z2q3-debug.github.io/daokedao-mengqiu/"

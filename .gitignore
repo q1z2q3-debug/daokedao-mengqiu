@@ -1,0 +1,5 @@
+音频/中间/
+dist/
+配图/_shots*
+__pycache__/
+*.pyc
