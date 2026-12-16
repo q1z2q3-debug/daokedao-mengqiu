@@ -2,7 +2,7 @@
 """《润泽说 道可道之蒙求》课页装配器。
 
 数据：scripts/data_*.py，暴露 LESSONS = [dict, ...]。
-课次：scripts/outline.py，OUTLINE 为全卷一百六十四课骨架（六句一课，类内成课）。
+课次：scripts/outline.py，OUTLINE 为全卷七十五课骨架（八句一课，四对一韵）。
 产物：docs/lessonNNN.html、docs/index.html、docs/课次表.html、docs/fig/线谱-NNN.svg。
 版式沿用唐诗、宋诗、笠翁三卷的 base.css + theme.css，另加「句行」一层样式。
 """
@@ -197,7 +197,7 @@ def dui_class(line):
 
 def lesson_page(d, svg):
     no = d["no"]
-    tag_html = "".join(f'<span class="tag">{t}</span>' for t in d.get("tags", [d["vol"], "六句一课"]))
+    tag_html = "".join(f'<span class="tag">{t}</span>' for t in d.get("tags", [d["vol"], "八句一课"]))
     rows = []
     for l in d["lines"]:
         for part in [x for x in re.split(r"(?<=；)", l) if x]:
@@ -233,7 +233,7 @@ def lesson_page(d, svg):
     _p = os.path.join(DOCS, "img", f"lesson{no:03d}.jpg")
     if os.path.exists(_p):
         hero = (f'<figure class="hero"><img src="img/lesson{no:03d}.jpg" alt="{d["title"]}" loading="lazy">'
-                f'<figcaption>图 · 六句六景</figcaption></figure>\n')
+                f'<figcaption>图 · 八句八景</figcaption></figure>\n')
     zhu = ""
     note = ""
     if d["par"].get("note"):
@@ -249,7 +249,7 @@ def lesson_page(d, svg):
     <audio preload="metadata"></audio></div>
 """
 
-    return f"""{HEAD.format(title=f'第{no:03d}课 {d["title"]} · 儿童版／家长版 · 润泽说 道可道之幼学琼林',
+    return f"""{HEAD.format(title=f'第{no:03d}课 {d["title"]} · 儿童版／家长版 · 润泽说 道可道之蒙求',
                         desc=f'{d["title"]}。拼音声调线谱、逐句读解与音韵说明。')}
 <body class="v-kid"><div class="page">
 
@@ -378,7 +378,7 @@ def book_block():
     return f"""<!-- book:start -->
 <div class="bookdl">
   <p class="t">合册阅读版（单文件 · 离线可读）</p>
-  <p class="f"><a href="book.html">润泽说 道可道之幼学琼林 · 合册</a> · {size:.1f} MB · 封面 · 扉页 · 前言 · 凡例 · 全卷一百六十四课</p>
+  <p class="f"><a href="book.html">润泽说 道可道之蒙求 · 合册</a> · {size:.1f} MB · 封面 · 扉页 · 前言 · 凡例 · 全卷七十五课</p>
   <p class="s">一次打开，从头读到尾：六格句图内嵌，零外链、零脚本。</p>
 </div>
 <!-- book:end -->
