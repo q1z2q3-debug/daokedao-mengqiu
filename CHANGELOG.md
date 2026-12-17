@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## v0.78.0 · 补 SIP 扩展区字模 11 字，原文未改
+
+- 新增兜底字模 `fonts/SIPFallback.ttf`／`fonts/SIPFallback.woff2`（生成器 `scripts/mkfont_sip.py`，取字 SVG 存档于 `fontsrc/svg/` 11 份），只含 11 个扩展区字：𡒄 U+21484、𡨕 U+21A15、𢎞 U+2239E、𤓰 U+244F0、𤣥 U+248E5、𤨏 U+24A0F、𦙍 U+2664D、𦵏 U+26D4F、𦶟 U+26D9F、𨽻 U+28F7B、𫝊 U+2B74A。
+- 站点：`docs/base.css` 顶部加 `@font-face`（同码位 unicode-range），正文栈末位挂 `SIPFallback`；`docs/theme.css` 的 `--serif` 末位同步挂兜底字模，不抢主字体。合册：`scripts/build_book.py` 读 woff2 → base64 内联 `@font-face`，摘掉站点版外链规则，零外链；正文栈末位挂兜底字模。
+- 逐字验证：站点课页（021／025／036）与合册同法 canvas 测 ink bbox——主字体单独 11 字同为 .notdef 方框（ink 1400、52×66），加兜底后 11 字各成形（ink 520–1015，bbox 随字而异）；`document.fonts` 见 `SIPFallback/loaded`。正文原文一字未改。
+
 ## v0.77.0 · 合册阅读版（全卷七十五课 · 单文件离线可读）
 
 - 新增 `scripts/build_book.py`：逐课取 `bs.lesson_page()` 拆页壳，儿童版／家长版两节同页并陈；母图由 `配图/lessonNNN.png` 转 WebP（q82、宽 1040）base64 内嵌，线谱内联 SVG，零外链、零脚本、零相对图片路径。

@@ -28,8 +28,22 @@ OUT_HTML = os.path.join(BOOK_DIR, "蒙求·阅读版.html")
 
 BOOK_TITLE = "润泽说 道可道之蒙求"
 BOOK_SUB = "蒙学读本 · 通释"
-VERSION = "0.77.0"
+VERSION = "0.78.0"
 MONTH = "二〇二六年十二月"
+
+# SIP 扩展区兜底字模（只含 11 字，内联进合册，零外链）
+SIP_WOFF2 = os.path.join(ROOT, "fonts", "SIPFallback.woff2")
+SIP_RANGE = ("U+21484,U+21A15,U+2239E,U+244F0,U+248E5,U+24A0F,"
+             "U+2664D,U+26D4F,U+26D9F,U+28F7B,U+2B74A")
+
+
+def sip_inline_face():
+    """读 SIPFallback.woff2 → base64 内联 @font-face（同站点码位表）。"""
+    raw = open(SIP_WOFF2, "rb").read()
+    b64 = base64.b64encode(raw).decode()
+    return (f'@font-face{{font-family:"SIPFallback";'
+            f'src:url("data:font/woff2;base64,{b64}") format("woff2");'
+            f'font-display:swap;unicode-range:{SIP_RANGE};}}')
 
 
 # ---------- 素材 ----------
@@ -191,6 +205,8 @@ def volume_divider(vol, idx0, idx1):
 
 def book_css():
     base = open(os.path.join(DOCS, "base.css"), encoding="utf-8").read()
+    # 合册零外链：摘掉站点版外链 @font-face，改由内联 data URI 提供兜底字模
+    base = re.sub(r'@font-face\{font-family:"SIPFallback"[^}]*\}\n?', "", base)
     theme = open(os.path.join(DOCS, "theme.css"), encoding="utf-8").read()
     # 从 build_site.HEAD 里取课页追加的那层样式（对句层、徐注行等）
     extra = bs.HEAD.split("<style>")[1].split("</style>")[0]
@@ -267,7 +283,10 @@ def book_css():
   .ltitle{font-size:23px;}
 }
 """
-    return base + "\n" + theme + "\n" + extra + "\n" + cover_css
+    # 合册正文栈末位挂兜底字模（不抢主字体，仅补缺字）
+    body_fallback = "body{font-family:var(--serif),SIPFallback;}"
+    return (sip_inline_face() + "\n" + base + "\n" + theme + "\n"
+            + extra + "\n" + cover_css + "\n" + body_fallback)
 
 
 # ---------- 组装 ----------

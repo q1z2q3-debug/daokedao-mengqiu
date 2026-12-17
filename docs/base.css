@@ -1,7 +1,8 @@
+@font-face{font-family:"SIPFallback";src:url("fonts/SIPFallback.woff2") format("woff2");font-display:swap;unicode-range:U+21484,U+21A15,U+2239E,U+244F0,U+248E5,U+24A0F,U+2664D,U+26D4F,U+26D9F,U+28F7B,U+2B74A;}
 :root{--ink:#1f2328;--ink2:#4a4f57;--line:#d8d2c4;--paper:#f7f4ec;--red:#9b2d20;--kid:#2f6b57;}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);
- font-family:“Songti SC”,“Noto Serif SC”,Source Han Serif SC,STSong,SimSun,serif;line-height:1.95;}
+ font-family:“Songti SC”,“Noto Serif SC”,Source Han Serif SC,STSong,SimSun,serif,SIPFallback;line-height:1.95;}
 .page{max-width:1080px;margin:0 auto;padding:36px 22px 90px}
 .top{display:flex;justify-content:space-between;align-items:baseline;
  color:var(--ink2);font-size:12.5px;letter-spacing:.18em;border-bottom:1px solid var(--line);padding-bottom:10px}

@@ -16,7 +16,7 @@
   --line2: #EFE8DA;
   --red: #A6362C;
   --redsoft: rgba(166, 54, 44, .07);
-  --serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", STSong, SimSun, serif;
+  --serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", STSong, SimSun, serif, SIPFallback;
   --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC",
           "Helvetica Neue", Arial, sans-serif;
 }
